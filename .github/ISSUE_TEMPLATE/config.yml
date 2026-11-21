@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the README
+    url: https://github.com/LiveAQuietLife/obsidian-index-cards#readme
+    about: "Projects, categories, cards, quick capture, export, Academic Mode and every setting."

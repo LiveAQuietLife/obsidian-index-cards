@@ -1,0 +1,78 @@
+name: "Something isn't working"
+description: "Index Cards shows something wrong, loses or changes data, or throws an error."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for taking the time. Please leave out anything private: made-up names and titles that show the problem are just as good."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What were you doing, what did Index Cards do, and what did you expect instead?
+      placeholder: "I dragged a card to another category and it disappeared from both…"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Index Cards?
+      multiple: true
+      options:
+        - "Projects, categories or subcategories"
+        - "Creating or editing cards"
+        - "Card colors or tags"
+        - "Reordering, moving or copying cards"
+        - "Quick capture"
+        - "Navigating or search"
+        - "Card preview (Ctrl+hover)"
+        - "Exporting cards"
+        - "Recently edited or compare cards"
+        - "Academic Mode: citation parser"
+        - "Academic Mode: bibliography"
+        - "Data file or backups"
+        - "Settings or keyboard shortcuts"
+        - "Something else"
+  - type: dropdown
+    id: data
+    attributes:
+      label: Was anything lost or changed that you didn't change?
+      options:
+        - "No"
+        - "Yes, something was lost or changed"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: citation
+    attributes:
+      label: The citation text (if it's about the citation parser or bibliography)
+      description: Paste the text you copied, exactly, and say where you copied it from (Zotero, Google Scholar, Logos…) and which style you chose.
+      render: text
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Index Cards version
+      description: Settings → Community plugins.
+    validations:
+      required: true
+  - type: input
+    id: obsidian-version
+    attributes:
+      label: Obsidian version
+      description: Settings → General.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Device
+      multiple: true
+      options:
+        - "Windows"
+        - "macOS"
+        - "Linux"
+  - type: textarea
+    id: console
+    attributes:
+      label: Errors in the developer console (optional, desktop)
+      description: Ctrl+Shift+I (Cmd+Option+I on a Mac), then the Console tab. Copy any red lines that mention Index Cards.
+      render: text
