@@ -409,7 +409,7 @@ class IndexCardsSettingTab extends PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl('h2', { text: 'Index Cards — Settings' });
+    // No top-level heading: Obsidian already titles the tab with the plugin name.
 
     // ── Card size ──
     new Setting(containerEl)
@@ -539,6 +539,10 @@ class IndexCardsView extends ItemView {
     if (this._hoverKeyUp)   document.removeEventListener('keyup',   this._hoverKeyUp);
     if (this._hoverPop)     this._hoverPop.remove();
     this._hoverPop = this._hoverKeyDown = this._hoverKeyUp = null;
+    // attachShortcuts() also leaves a keydown listener on document.
+    const root = this.containerEl.children[1] ?? this.containerEl;
+    if (root._shortcutFn) document.removeEventListener('keydown', root._shortcutFn);
+    root._shortcutFn = null;
   }
 
   cardSize() {
@@ -619,8 +623,8 @@ class IndexCardsView extends ItemView {
       if (!root.isConnected) return;
       if (!document.contains(root)) return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-      const activeLeaf = this.plugin.app.workspace.activeLeaf;
-      if (activeLeaf && !activeLeaf.view.containerEl.contains(root)) return;
+      // Only when this view's tab is the active one (replaces the deprecated workspace.activeLeaf).
+      if (this.plugin.app.workspace.getActiveViewOfType(IndexCardsView) !== this) return;
       if (!handlers[e.key]) return;
       e.preventDefault();
       e.stopPropagation();
